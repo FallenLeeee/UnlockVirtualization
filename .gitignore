@@ -1,0 +1,33 @@
+# .NET
+bin/
+obj/
+*.user
+*.suo
+*.vs/
+*.DotSettings
+*.nupkg
+*.snk
+*.pfx
+
+# Build
+[Bb]uild/
+[Dd]ebug/
+[Rr]elease/
+packages/
+*.log
+*.tmp
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Publish
+publish/
+*.zip

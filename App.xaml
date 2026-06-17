@@ -1,0 +1,15 @@
+<Application
+    x:Class="UnlockVirtualization.App"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:UnlockVirtualization"
+    xmlns:converters="using:UnlockVirtualization.Converters">
+    <Application.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <XamlControlsResources xmlns="using:Microsoft.UI.Xaml.Controls" />
+            </ResourceDictionary.MergedDictionaries>
+            <converters:PathToBitmapConverter x:Key="PathToBitmapConverter"/>
+        </ResourceDictionary>
+    </Application.Resources>
+</Application>
