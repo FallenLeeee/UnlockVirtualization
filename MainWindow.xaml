@@ -34,17 +34,23 @@
                            Margin="40,4,0,0"/>
             </StackPanel>
 
-            <Button Grid.Column="1"
-                    x:Name="RefreshButton"
-                    Click="RefreshButton_Click"
-                    Style="{ThemeResource AccentButtonStyle}"
-                    Padding="16,8"
-                    VerticalAlignment="Center">
-                <StackPanel Orientation="Horizontal" Spacing="8">
-                    <FontIcon Glyph="&#xE72C;" FontSize="14"/>
-                    <TextBlock Text="刷新扫描"/>
-                </StackPanel>
-            </Button>
+            <StackPanel Grid.Column="1"
+                        Orientation="Horizontal"
+                        Spacing="12"
+                        VerticalAlignment="Center">
+                <CheckBox x:Name="DeepScanCheckBox"
+                          Content="深度扫描"
+                          ToolTipService.ToolTip="启用内核驱动枚举、命令行扫描和父进程链分析（需要管理员权限）"/>
+                <Button x:Name="RefreshButton"
+                        Click="RefreshButton_Click"
+                        Style="{ThemeResource AccentButtonStyle}"
+                        Padding="16,8">
+                    <StackPanel Orientation="Horizontal" Spacing="8">
+                        <FontIcon Glyph="&#xE72C;" FontSize="14"/>
+                        <TextBlock Text="刷新扫描"/>
+                    </StackPanel>
+                </Button>
+            </StackPanel>
         </Grid>
 
         <Grid Grid.Row="1" Margin="16">

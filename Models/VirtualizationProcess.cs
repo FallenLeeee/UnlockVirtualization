@@ -18,6 +18,7 @@ namespace UnlockVirtualization
         public string ExecutablePath { get; set; } = string.Empty;
         public string IconGlyph { get; set; } = "\uE713";
         public string? IconFilePath { get; set; }
+        public bool IsDeepScanResult { get; set; } = false;
 
         public Visibility AppIconVisibility => !string.IsNullOrEmpty(IconFilePath) ? Visibility.Visible : Visibility.Collapsed;
         public Visibility FontIconVisibility => string.IsNullOrEmpty(IconFilePath) ? Visibility.Visible : Visibility.Collapsed;

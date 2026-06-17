@@ -51,15 +51,18 @@ namespace UnlockVirtualization
         {
             if (_isScanning) return;
 
+            bool deepScan = DeepScanCheckBox.IsChecked == true;
             _isScanning = true;
             LoadingRing.IsActive = true;
             LoadingRing.Visibility = Visibility.Visible;
-            StatusText.Text = "正在扫描...";
+            StatusText.Text = deepScan ? "深度扫描中..." : "正在扫描...";
             RefreshButton.IsEnabled = false;
 
             try
             {
-                var processes = await _service.GetVirtualizationProcessesAsync();
+                var processes = deepScan
+                    ? await _service.GetVirtualizationProcessesDeepAsync()
+                    : await _service.GetVirtualizationProcessesAsync();
 
                 _processes.Clear();
                 foreach (var process in processes)
@@ -74,7 +77,9 @@ namespace UnlockVirtualization
                 UpdateSelectedCount();
 
                 CountText.Text = $"发现 {_processes.Count} 个占用";
-                StatusText.Text = _processes.Count > 0 ? "正在加载图标..." : "未发现虚拟化占用";
+                StatusText.Text = _processes.Count > 0
+                    ? (deepScan ? "深度扫描完成" : "正在加载图标...")
+                    : (deepScan ? "深度扫描完成，未发现虚拟化占用" : "未发现虚拟化占用");
                 LastScanText.Text = $"上次扫描: {DateTime.Now:HH:mm:ss}";
                 ServicesCountText.Text = $"虚拟化服务: {services.Count}";
 
@@ -108,7 +113,10 @@ namespace UnlockVirtualization
                     }
                 }
             }
-            StatusText.Text = _processes.Count > 0 ? "发现虚拟化占用" : "未发现虚拟化占用";
+            bool deepScan = DeepScanCheckBox.IsChecked == true;
+            StatusText.Text = _processes.Count > 0
+                ? (deepScan ? "深度扫描完成，发现虚拟化占用" : "发现虚拟化占用")
+                : (deepScan ? "深度扫描完成，未发现虚拟化占用" : "未发现虚拟化占用");
         }
 
         private void UpdateEmptyState()

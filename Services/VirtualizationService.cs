@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.IO;
+using System.Linq;
 using System.Management;
 using System.Threading.Tasks;
 
@@ -126,6 +127,9 @@ namespace UnlockVirtualization.Services
 
                         if (isVirtualizationProcess && !seenPids.Contains(process.Id))
                         {
+                            if (processName.Equals("wininit", StringComparison.OrdinalIgnoreCase))
+                                continue;
+
                             seenPids.Add(process.Id);
 
                             try
@@ -306,6 +310,45 @@ namespace UnlockVirtualization.Services
             }
 
             return terminatedCount;
+        }
+
+        public async Task<List<VirtualizationProcess>> GetVirtualizationProcessesDeepAsync()
+        {
+            var results = await Task.Run(() => GetVirtualizationProcesses());
+            var knownPids = new HashSet<int>(results.Select(p => p.ProcessId));
+            var kernel = new KernelScanner();
+
+            int totalProcCount = 0;
+            try { totalProcCount = Process.GetProcesses().Length; } catch { }
+
+            var driverInfo = await Task.Run(() => kernel.GetLoadedVirtDrivers());
+
+            var exePathResults = await Task.Run(() => kernel.ScanByExecutablePath(knownPids));
+            foreach (var p in exePathResults)
+            {
+                if (knownPids.Add(p.ProcessId))
+                {
+                    if (string.IsNullOrEmpty(p.Description))
+                        p.Description = "内核路径扫描";
+                    results.Add(p);
+                }
+            }
+
+            var cmdLineResults = await Task.Run(() => kernel.ScanByCommandLine(knownPids));
+            foreach (var p in cmdLineResults)
+            {
+                if (knownPids.Add(p.ProcessId))
+                    results.Add(p);
+            }
+
+            var parentResults = await Task.Run(() => kernel.ScanByParentChain(knownPids));
+            foreach (var p in parentResults)
+            {
+                if (knownPids.Add(p.ProcessId))
+                    results.Add(p);
+            }
+
+            return results;
         }
     }
 }
