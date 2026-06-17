@@ -1,6 +1,6 @@
 # CPU 虚拟化解锁工具
 
-检测并管理占用 CPU 虚拟化的应用程序和服务。支持 VMware、VirtualBox、Hyper-V、WSL2、Docker、QEMU/KVM 及主流 Android 模拟器。
+检测并管理占用 CPU 虚拟化的应用程序和服务。。
 
 ## 功能
 
@@ -33,6 +33,9 @@ dotnet publish -c Release -f net8.0-windows10.0.22621.0 -p:Platform=x64
 ```
 
 输出位于 `bin/x64/Release/publish/`。
+
+##小记
+主要是因为之前被三角洲的虚拟化弹窗搞破防了(明明所有虚拟化软件和服务都关了也没用)实在没招就写了个工具来检测
 
 ## 技术栈
 
